@@ -1,0 +1,5 @@
+node_modules
+# Local dev shell (direnv) and secrets; never commit these.
+.envrc
+.direnv
+.env

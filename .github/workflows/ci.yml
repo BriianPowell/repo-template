@@ -1,0 +1,38 @@
+# Runs on every pull request, including Renovate's, so a dependency update cannot be approved into
+# main with a broken check. The job is named `check`: the `main` ruleset (.github/rulesets/main.json)
+# requires a status check with that name.
+#
+# Not path-filtered on purpose: a required check that a path filter skips never reports, and blocks
+# the merge.
+#
+# Add your language's steps after pre-commit (setup-node + npm ci, setup-go + go vet, ...), keeping
+# them in this one job so the required check stays a single name.
+name: CI
+
+on:
+  pull_request:
+  # Renovate pushes minor and patch updates straight to main after this check passes on its branch,
+  # so the check must also run on renovate/** pushes: a bare branch has no pull request to trigger it.
+  push:
+    branches: ['renovate/**']
+
+# Read-only token; the job writes nothing.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check
+    runs-on: ubuntu-latest
+    steps:
+      # Actions are pinned by commit SHA (tag in the comment) so a moved tag cannot change what
+      # runs here. Renovate keeps both up to date.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # https://github.com/pre-commit/action
+      - uses: pre-commit/action@2c7b3805fd2a0fd8c1884dcaebf91fc102a13ecd # v3.0.1
