@@ -10,9 +10,11 @@
 # Needs the gh CLI, logged in as someone with admin on the repo. It is safe to run again: the
 # settings are set to fixed values and the ruleset is updated in place.
 #
-# The values come from the repos this template was drawn from (on-air, grafana-dashboards,
-# k3s-collective, ...). Two things are NOT done here and need a click:
-#   - install the Renovate GitHub App on the repo: https://github.com/apps/renovate
+# The values are the ones set by hand on repo-template, except auto-merge and web sign-off, which
+# are on here. Two things are NOT done here and need a click:
+#   - install the Renovate GitHub App on the repo BEFORE running this: the ruleset lists it as a
+#     bypass actor, and GitHub answers 422 ("integration must be part of the ruleset source")
+#     until the app is installed on the repo
 #   - first run of Pages or any environment, if you add one
 set -euo pipefail
 
@@ -35,8 +37,8 @@ run() {
 
 echo "Repo: $repo"
 
-# Merging: squash or rebase only, auto-merge on (Renovate and PRs merge when approved), and the
-# head branch deleted afterwards. No wiki or projects; issues stay on.
+# Merging: squash or rebase only, auto-merge on (PRs merge once approved and `check` passes), and
+# the head branch deleted afterwards. No wiki or projects; issues stay on.
 run gh repo edit "$repo" \
   --enable-squash-merge \
   --enable-rebase-merge \
@@ -77,4 +79,4 @@ else
   run gh api -X POST "repos/$repo/rulesets" --input "$ruleset" --silent
 fi
 
-echo "Done. Still to do by hand: install the Renovate app on $repo."
+echo "Done."

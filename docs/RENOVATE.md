@@ -4,6 +4,7 @@
 same three tiers, in this order (later rules win):
 
 1. **Default:** every update is a pull request that GitHub auto-merges once you approve it.
+   This needs the repo's auto-merge setting on, which `scripts/github-setup.sh` enables.
 2. **Minor, patch, digest and pin:** pushed straight to `main` after `check` passes on the
    `renovate/**` branch. `prCreation: not-pending` means a pull request only appears if the check
    fails. This needs the Renovate app on the ruleset bypass list (`scripts/github-setup.sh` does
