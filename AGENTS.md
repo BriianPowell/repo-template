@@ -15,7 +15,8 @@ Run these and fix failures before reporting a task done. Report which ones you r
 ## Commands
 
 - `scripts/github-setup.sh [-n] [owner/repo]`: applies the merge settings, secret scanning and the
-  `main` ruleset with `gh`. `-n` prints and changes nothing.
+  `main` ruleset with `gh`. `-n` prints and changes nothing. Install the Renovate app on the repo
+  first: the ruleset lists it as a bypass actor and GitHub answers 422 until it is installed.
 
 ## Layout
 
