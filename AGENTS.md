@@ -22,6 +22,9 @@ Run these and fix failures before reporting a task done. Report which ones you r
 
 - `.github/rulesets/main.json`: the `main` branch ruleset the script applies. The required check
   name must match the CI job name (`check`).
+- `.github/workflows/release.yml` and `.github/release.yml`: a pushed tag `vX.Y.Z` on a commit that
+  is on `main` creates a GitHub release with generated notes, grouped by pull request label.
+  Language repos add build and packaging steps and attach files.
 - `docs/RENOVATE.md`: how to extend `renovate.json` for a language. Delete it from a real repo.
 
 ## Conventions

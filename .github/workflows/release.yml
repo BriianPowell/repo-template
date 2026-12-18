@@ -1,0 +1,50 @@
+# Publishes a GitHub release when a version tag is pushed:
+#
+#   git tag v1.2.3 && git push origin v1.2.3
+#
+# The release notes are generated from the merged pull requests since the previous tag, grouped by
+# label (.github/release.yml). A tag with a hyphen (v1.2.3-rc.1) is marked as a pre-release.
+#
+# The tag must point at a commit that is on main, so a release cannot ship unreviewed work.
+# Language projects: add build, test and packaging steps before the release step, and pass the files
+# to attach to `gh release create` (see win98-theme's workflow for an npm example).
+name: Release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+# Read-only by default; the release job asks for what it needs.
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Actions are pinned by commit SHA (tag in the comment) so a moved tag cannot change what
+      # runs here. Renovate keeps it up to date.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Tag is on main
+        run: |
+          git fetch --no-tags origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_REF_NAME is not on main; tag a commit that has been merged."
+            exit 1
+          fi
+
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          flags=(--verify-tag --generate-notes --title "$TAG")
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" "${flags[@]}"

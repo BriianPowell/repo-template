@@ -1,0 +1,31 @@
+# How GitHub groups the auto-generated release notes (`gh release create --generate-notes`, used by
+# .github/workflows/release.yml). Each pull request lands in the first category whose labels it has.
+# https://docs.github.com/repositories/releasing-projects-on-github/automatically-generated-release-notes
+changelog:
+  exclude:
+    labels:
+      - skip-changelog
+  categories:
+    - title: Breaking changes
+      labels:
+        - major
+        - breaking
+    - title: Features
+      labels:
+        - enhancement
+        - feature
+    - title: Fixes
+      labels:
+        - bug
+        - fix
+    - title: Documentation
+      labels:
+        - documentation
+    # Renovate labels its pull requests `dependencies` (renovate.json); minor and patch updates it
+    # pushes straight to main have no pull request and so do not appear here.
+    - title: Dependencies
+      labels:
+        - dependencies
+    - title: Other changes
+      labels:
+        - '*'

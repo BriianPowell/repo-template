@@ -12,7 +12,15 @@ repos:
         args: [--maxkb=1024]
       - id: end-of-file-fixer
       - id: trailing-whitespace
-      # Add the syntax checks your files need: check-yaml, check-json, check-toml.
+      - id: check-yaml
+      # Add the other syntax checks your files need: check-json, check-toml.
+
+  # Lints the workflows themselves: bad expressions, unknown inputs, unsafe `${{ }}` in `run:`.
+  # https://github.com/rhysd/actionlint
+  - repo: https://github.com/rhysd/actionlint
+    rev: v1.7.12
+    hooks:
+      - id: actionlint
 
   # Secret scanner. https://github.com/sirwart/ripsecrets
   - repo: https://github.com/sirwart/ripsecrets

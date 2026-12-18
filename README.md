@@ -30,6 +30,7 @@ Then, by hand:
 | --- | --- |
 | `renovate.json` | The shared Renovate policy: PR by default, minor and patch pushed to `main` after `check`, majors reviewed. Per-language additions are in `docs/RENOVATE.md`. |
 | `.github/workflows/ci.yml` | One job named `check` that runs pre-commit, on pull requests and on `renovate/**` pushes. Actions pinned by SHA. Add your language's steps to it. |
+| `.github/workflows/release.yml`, `.github/release.yml` | Push a tag `vX.Y.Z` (on a commit that is on `main`) and a GitHub release appears with notes grouped by label. A hyphenated tag is a pre-release. Add build and packaging steps for your language. |
 | `.github/rulesets/main.json` | The `main` branch ruleset: PRs, one approval, code-owner review, `check` must pass, no force push or deletion. The Renovate app and repo admin bypass it. |
 | `scripts/github-setup.sh` | Applies the ruleset and the merge, auto-merge, web sign-off and secret-scanning settings with `gh`. `-n` is a dry run. |
 | `.pre-commit-config.yaml` | Merge markers, private keys, large files, whitespace, `ripsecrets`, and a hook that refuses `.envrc`. |
